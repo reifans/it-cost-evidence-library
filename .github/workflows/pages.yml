@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '0 4 * * *'
+    - cron: '15 1 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build read-only snapshot
         run: |
-          python3 sync.py
+          python3 sync.py || { sleep 20; python3 sync.py; }
           python3 - <<'PYCODE'
           from pathlib import Path
           p=Path('public/index.html')
